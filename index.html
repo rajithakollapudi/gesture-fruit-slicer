@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finger Ninja</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MediaPipe dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <h1 class="logo">🥷 Finger Ninja</h1>
+      <p class="tagline">Slash fruits with your bare finger</p>
+    </header>
+
+    <!-- ── Main layout ── -->
+    <main class="main-layout">
+
+      <!-- ── Left panel ── -->
+      <aside class="side-panel">
+
+        <div class="card camera-card">
+          <div class="card-label">Camera Feed</div>
+          <div class="camera-container">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="landmark-canvas"></canvas>
+            <div id="tracking-badge" class="tracking-badge no-hand">No Hand Detected</div>
+          </div>
+        </div>
+
+        <div class="card instructions-card">
+          <div class="card-label">How to Play</div>
+          <ul class="instructions-list">
+            <li>
+              <span class="icon">✋</span>
+              <strong>Swipe</strong> your index finger across fruits to slash them.
+            </li>
+            <li>
+              <span class="icon">💣</span>
+              <span class="orb-bomb">Never slash a bomb</span> — it costs a life!
+            </li>
+            <li>
+              <span class="icon">🔥</span>
+              Slash multiple fruits in <strong>one swipe</strong> for instant combos.
+            </li>
+            <li>
+              <span class="icon">🤏</span>
+              <strong>Pinch</strong> thumb + index to activate <span class="power-text">Power Mode</span> — wider slash for 3 s.
+            </li>
+            <li>
+              <span class="icon">💀</span>
+              Letting a fruit hit the ground costs a life. You have <strong>3 lives</strong>.
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+      <!-- ── Center: game canvas ── -->
+      <section class="game-section">
+
+        <!-- HUD -->
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Best</span>
+            <span class="hud-value hud-best" id="highscore-display">0</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-value" id="score-display">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Lives</span>
+            <span class="hud-value lives" id="lives-display">❤️ ❤️ ❤️</span>
+          </div>
+          <div class="hud-item hud-right">
+            <div id="power-indicator" class="power-indicator hidden">
+              ⚡ Power <span id="power-timer">3</span>s
+            </div>
+          </div>
+        </div>
+
+        <!-- Game canvas -->
+        <div class="canvas-wrapper">
+          <canvas id="game-canvas"></canvas>
+
+          <!-- Start screen -->
+          <div id="start-screen" class="overlay">
+            <div class="overlay-card">
+              <div class="overlay-icon">🥷</div>
+              <h2>Finger Ninja</h2>
+              <p>Allow camera access, press <strong>Start</strong>, then<br/>
+                 <strong>swipe your index finger</strong> through the fruits!</p>
+              <div class="fruit-preview">
+                <span title="Slash fruits!">🍉 🍊 🍎 🍋 🍇 🍓</span>
+                <span class="bomb-hint">💣 = danger!</span>
+              </div>
+              <button id="start-btn" class="btn btn-primary">Start Game</button>
+            </div>
+          </div>
+
+          <!-- Game over screen -->
+          <div id="gameover-screen" class="overlay hidden">
+            <div class="overlay-card">
+              <div class="overlay-icon">💀</div>
+              <h2>Game Over</h2>
+              <div class="score-block">
+                <div class="score-row">
+                  <span class="score-label">Score</span>
+                  <span id="final-score" class="score-highlight">0</span>
+                </div>
+                <div class="score-row">
+                  <span class="score-label">Best</span>
+                  <span id="final-highscore" class="score-highlight gold">0</span>
+                </div>
+                <div class="score-row">
+                  <span class="score-label">Best Combo</span>
+                  <span id="final-combo" class="score-highlight combo-col">0x</span>
+                </div>
+              </div>
+              <div id="new-record-badge" class="new-record hidden">🏆 New Record!</div>
+              <button id="restart-btn" class="btn btn-primary">Play Again</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
